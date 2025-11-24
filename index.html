@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Friday Lojão do Óleo - Dashboard</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.8.0/umd/Recharts.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .min-h-screen { min-height: 100vh; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .p-6 { padding: 1.5rem; }
+        .font-sans { font-family: ui-sans-serif, system-ui, sans-serif; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .mb-8 { margin-bottom: 2rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-bold { font-weight: 700; }
+        .text-slate-800 { color: #1e293b; }
+        .text-blue-600 { color: #2563eb; }
+        .text-slate-500 { color: #64748b; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-4 { margin-top: 1rem; }
+        .gap-2 { gap: 0.5rem; }
+        .bg-white { background-color: white; }
+        .border { border-width: 1px; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .text-slate-600 { color: #475569; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .font-medium { font-weight: 500; }
+        .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+        .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+        .hover\:underline:hover { text-decoration: underline; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .gap-6 { gap: 1.5rem; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+        .items-start { align-items: flex-start; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .bg-blue-50 { background-color: #eff6ff; }
+        .bg-orange-50 { background-color: #fff7ed; }
+        .bg-green-50 { background-color: #f0fdf4; }
+        .bg-red-50 { background-color: #fef2f2; }
+        .text-red-600 { color: #dc2626; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .h-80 { height: 20rem; }
+        .h-64 { height: 16rem; }
+        .relative { position: relative; }
+        .top-1\/2 { top: 50%; }
+        .left-1\/2 { left: 50%; }
+        .transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)); }
+        .-translate-x-1\/2 { --tw-translate-x: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)); }
+        .-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)); }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .justify-end { justify-content: flex-end; }
+        .w-3 { width: 0.75rem; }
+        .h-3 { height: 0.75rem; }
+        .rounded-full { border-radius: 9999px; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .w-full { width: 100%; }
+        .text-left { text-align: left; }
+        .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+        .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+        .transition-colors { transition-property: color, background-color; transition-duration: 150ms; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .font-semibold { font-weight: 600; }
+        .text-slate-700 { color: #334155; }
+        .bg-green-100 { background-color: #dcfce7; }
+        .text-green-700 { color: #15803d; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .text-slate-600 { color: #475569; }
+        .border-t { border-top-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        .loading { min-height: 400px; }
+        @media (min-width: 768px) {
+            .md\:flex-row { flex-direction: row; }
+            .md\:mt-0 { margin-top: 0; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .lg\:col-span-2 { grid-column: span 2 / span 2; }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const {
+            BarChart,
+            Bar,
+            XAxis,
+            YAxis,
+            CartesianGrid,
+            Tooltip,
+            Legend,
+            ResponsiveContainer,
+            PieChart,
+            Pie,
+            Cell
+        } = Recharts;
+
+        // Ícones do Lucide
+        const { Send, Calendar, Filter, Users, Smartphone, CheckCircle, AlertTriangle, RefreshCw } = lucide;
+
+        // Configuração do Supabase
+        const supabaseUrl = 'https://iixeygzkgfwetchjvpvo.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpeGV5Z3prZ2Z3ZXRjaGp2cHZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU2MDc5NjMsImV4cCI6MjA3MTE4Mzk2M30.gWKk7Q1L_9Ci4j1AF05Di_ST6ZMF2F5l6zvoyKh_VMc';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        const COLORS = {
+            primary: '#3b82f6', // azul
+            success: '#22c55e', // verde
+            error: '#ef4444', // vermelho
+            warning: '#f59e0b', // laranja
+            slate: '#64748b'  // cinza
+        };
+
+        // Hook personalizado para buscar dados do Supabase com paginação
+        const useSupabaseData = () => {
+            const [data, setData] = React.useState({
+                totalContatos: 0,
+                enviados: 0,
+                erros: 0,
+                pendentes: 0,
+                dadosDiarios: [],
+                pageData: [],
+                loading: true,
+                error: null
+            });
+
+            // Estado para paginação
+            const [pagination, setPagination] = React.useState({
+                currentPage: 1,
+                pageSize: 10,
+                totalCount: 0,
+                totalPages: 0
+            });
+
+            // Função para buscar dados paginados
+            const fetchPageData = React.useCallback(async (page = 1) => {
+                try {
+                    const from = (page - 1) * pagination.pageSize;
+                    const to = from + pagination.pageSize - 1;
+
+                    const { data: pageData, error: pageError, count } = await supabase
+                        .from('disparos_lojao_do_oleo')
+                        .select('nome, telefone, st_envio, dt_envio, id', { count: 'exact' })
+                        .order('dt_envio', { ascending: false, nullsFirst: false })
+                        .range(from, to);
+
+                    if (pageError) throw pageError;
+
+                    const formattedData = pageData?.map(item => ({
+                        id: item.id,
+                        nome: item.nome || 'N/A',
+                        tel: item.telefone || 'N/A',
+                        status: item.st_envio || 'Pendente',
+                        data: item.dt_envio ?
+                            new Date(item.dt_envio).toLocaleString('pt-BR') :
+                            '-'
+                    })) || [];
+
+                    setPagination(prev => ({
+                        ...prev,
+                        currentPage: page,
+                        totalCount: count || 0,
+                        totalPages: Math.ceil((count || 0) / prev.pageSize)
+                    }));
+
+                    return formattedData;
+                } catch (error) {
+                    console.error('Erro ao buscar dados paginados:', error);
+                    throw error;
+                }
+            }, [pagination.pageSize]);
+
+            React.useEffect(() => {
+                const fetchData = async () => {
+                    try {
+                        // Buscar totais
+                        const { data: totalData, error: totalError } = await supabase
+                            .from('disparos_lojao_do_oleo')
+                            .select('id');
+
+                        if (totalError) throw totalError;
+
+                        // Buscar estatísticas de envio
+                        const { data: statsData, error: statsError } = await supabase
+                            .from('disparos_lojao_do_oleo')
+                            .select('st_envio');
+
+                        if (statsError) throw statsError;
+
+                        // Buscar dados diários
+                        const { data: dailyData, error: dailyError } = await supabase
+                            .from('disparos_lojao_do_oleo')
+                            .select('st_envio, dt_envio')
+                            .not('st_envio', 'is', null)
+                            .not('dt_envio', 'is', null);
+
+                        if (dailyError) throw dailyError;
+
+                        // Buscar primeira página de dados
+                        const pageData = await fetchPageData(1);
+
+                        // Processar dados
+                        const totalContatos = totalData?.length || 0;
+                        const stats = statsData?.reduce((acc, item) => {
+                            if (!item.st_envio) {
+                                acc.pendentes++;
+                            } else if (item.st_envio === 'Enviado') {
+                                acc.enviados++;
+                            } else if (item.st_envio === 'Erro no Envio') {
+                                acc.erros++;
+                            }
+                            return acc;
+                        }, { enviados: 0, erros: 0, pendentes: 0 });
+
+                        // Processar dados diários
+                        const dailyStats = dailyData?.reduce((acc, item) => {
+                            const date = new Date(item.dt_envio).toLocaleDateString('pt-BR', {
+                                day: '2-digit',
+                                month: '2-digit'
+                            });
+
+                            if (!acc[date]) {
+                                acc[date] = { nome: date, sucesso: 0, erro: 0 };
+                            }
+
+                            if (item.st_envio === 'Enviado') {
+                                acc[date].sucesso++;
+                            } else if (item.st_envio === 'Erro no Envio') {
+                                acc[date].erro++;
+                            }
+
+                            return acc;
+                        }, {});
+
+                        const dadosDiarios = Object.values(dailyStats).sort((a, b) =>
+                            new Date(a.nome.split('/').reverse().join('-')) -
+                            new Date(b.nome.split('/').reverse().join('-'))
+                        );
+
+                        setData({
+                            totalContatos,
+                            enviados: stats.enviados,
+                            erros: stats.erros,
+                            pendentes: stats.pendentes,
+                            dadosDiarios,
+                            pageData,
+                            loading: false,
+                            error: null
+                        });
+
+                    } catch (error) {
+                        console.error('Erro ao buscar dados:', error);
+                        setData(prev => ({
+                            ...prev,
+                            loading: false,
+                            error: 'Erro ao carregar dados do Supabase'
+                        }));
+                    }
+                };
+
+                fetchData();
+            }, []);
+
+            // Função para mudar de página
+            const changePage = React.useCallback(async (newPage) => {
+                if (newPage < 1 || newPage > pagination.totalPages) return;
+
+                setData(prev => ({ ...prev, loading: true }));
+
+                try {
+                    const pageData = await fetchPageData(newPage);
+                    setData(prev => ({ ...prev, pageData, loading: false }));
+                } catch (error) {
+                    setData(prev => ({ ...prev, loading: false, error: 'Erro ao carregar página' }));
+                }
+            }, [fetchPageData, pagination.totalPages]);
+
+            return { ...data, pagination, changePage };
+        };
+
+        const StatCard = ({ title, value, subtext, icon: Icon, color, bgColor, loading = false }) => {
+            if (loading) {
+                return React.createElement('div', {
+                    className: "bg-white p-6 rounded-xl shadow-sm border border-slate-100 animate-pulse"
+                });
+            }
+
+            return React.createElement('div', {
+                className: "bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-start justify-between"
+            },
+                React.createElement('div', {},
+                    React.createElement('p', { className: "text-sm font-medium text-slate-500 mb-1" }, title),
+                    React.createElement('h3', { className: "text-3xl font-bold text-slate-800" }, value.toLocaleString()),
+                    subtext && React.createElement('p', {
+                        className: `text-xs mt-2 ${color === COLORS.error ? 'text-red-600' : 'text-slate-400'}`
+                    }, subtext)
+                ),
+                React.createElement('div', { className: `p-3 rounded-lg ${bgColor}` },
+                    React.createElement(Icon, { size: 24, color: color })
+                )
+            );
+        };
+
+        const App = () => {
+            const {
+                totalContatos,
+                enviados,
+                erros,
+                pendentes,
+                dadosDiarios,
+                pageData,
+                pagination,
+                changePage,
+                loading,
+                error
+            } = useSupabaseData();
+
+            const totalProcessados = enviados + erros;
+
+            // Dados para o Gráfico de Pizza
+            const pieData = [
+                { name: 'Enviados com Sucesso', value: enviados, color: COLORS.success },
+                { name: 'Erros de Envio', value: erros, color: COLORS.error },
+                { name: 'Pendentes/Não Enviados', value: pendentes, color: COLORS.slate },
+            ];
+
+            if (error) {
+                return React.createElement('div', {
+                    className: "min-h-screen bg-slate-50 p-6 font-sans flex items-center justify-center"
+                },
+                    React.createElement('div', { className: "text-center" },
+                        React.createElement('div', { className: "text-red-600 text-xl font-bold mb-4" },
+                            "⚠️ Erro ao Carregar Dados"
+                        ),
+                        React.createElement('p', { className: "text-slate-600 mb-4" }, error),
+                        React.createElement('button', {
+                            className: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700",
+                            onClick: () => window.location.reload()
+                        }, "Tentar Novamente")
+                    )
+                );
+            }
+
+            return React.createElement('div', { className: "min-h-screen bg-slate-50 p-6 font-sans" },
+                // Header
+                React.createElement('div', {
+                    className: "flex flex-col md:flex-row justify-between items-center mb-8"
+                },
+                    React.createElement('div', {},
+                        React.createElement('h1', {
+                            className: "text-2xl font-bold text-slate-800 flex items-center gap-2"
+                        },
+                            React.createElement(Send, { className: "text-blue-600" }),
+                            "Black Friday Lojão do Óleo"
+                        ),
+                        React.createElement('p', { className: "text-slate-500 mt-1" },
+                            `Dados atualizados em tempo real do Supabase`
+                        )
+                    ),
+                    React.createElement('div', { className: "flex gap-2 mt-4 md:mt-0" },
+                        React.createElement('button', {
+                            className: "bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-slate-50"
+                        },
+                            React.createElement(RefreshCw, { size: 16 }),
+                            "Atualizar"
+                        ),
+                        React.createElement('button', {
+                            className: "bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center gap-2"
+                        },
+                            React.createElement(Filter, { size: 16 }),
+                            "Exportar Relatório"
+                        )
+                    )
+                ),
+
+                // KPI Cards
+                React.createElement('div', {
+                    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+                },
+                    React.createElement(StatCard, {
+                        title: "Total da Base",
+                        value: totalContatos,
+                        subtext: "Contatos carregados",
+                        icon: Users,
+                        color: COLORS.primary,
+                        bgColor: "bg-blue-50",
+                        loading
+                    }),
+                    React.createElement(StatCard, {
+                        title: "Disparos Realizados",
+                        value: totalProcessados,
+                        subtext: totalContatos > 0 ? `${((totalProcessados/totalContatos)*100).toFixed(1)}% da base processada` : "0% processado",
+                        icon: Smartphone,
+                        color: COLORS.warning,
+                        bgColor: "bg-orange-50",
+                        loading
+                    }),
+                    React.createElement(StatCard, {
+                        title: "Entregues (Sucesso)",
+                        value: enviados,
+                        subtext: totalProcessados > 0 ? `${((enviados/totalProcessados)*100).toFixed(1)}% de taxa de entrega` : "0% de entrega",
+                        icon: CheckCircle,
+                        color: COLORS.success,
+                        bgColor: "bg-green-50",
+                        loading
+                    }),
+                    React.createElement(StatCard, {
+                        title: "Erros / Falhas",
+                        value: erros,
+                        subtext: totalProcessados > 0 ? `${((erros/totalProcessados)*100).toFixed(1)}% de taxa de erro` : "0% de erro",
+                        icon: AlertTriangle,
+                        color: COLORS.error,
+                        bgColor: "bg-red-50",
+                        loading
+                    })
+                ),
+
+                // Gráficos
+                !loading && React.createElement('div', {
+                    className: "grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8"
+                },
+                    // Gráfico de Evolução Diária
+                    React.createElement('div', {
+                        className: "lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-100"
+                    },
+                        React.createElement('h3', {
+                            className: "text-lg font-bold text-slate-800 mb-6"
+                        }, "Volume de Envios por Dia"),
+                        React.createElement('div', { className: "h-80" },
+                            React.createElement(ResponsiveContainer, { width: "100%", height: "100%" },
+                                React.createElement(BarChart, {
+                                    data: dadosDiarios,
+                                    margin: { top: 20, right: 30, left: 0, bottom: 0 }
+                                },
+                                    React.createElement(CartesianGrid, {
+                                        strokeDasharray: "3 3",
+                                        vertical: false,
+                                        stroke: "#e2e8f0"
+                                    }),
+                                    React.createElement(XAxis, {
+                                        dataKey: "nome",
+                                        axisLine: false,
+                                        tickLine: false,
+                                        tick: { fill: '#64748b' },
+                                        dy: 10
+                                    }),
+                                    React.createElement(YAxis, {
+                                        axisLine: false,
+                                        tickLine: false,
+                                        tick: { fill: '#64748b' }
+                                    }),
+                                    React.createElement(Tooltip, {
+                                        cursor: { fill: '#f1f5f9' },
+                                        contentStyle: {
+                                            borderRadius: '8px',
+                                            border: 'none',
+                                            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+                                        }
+                                    }),
+                                    React.createElement(Legend, {
+                                        iconType: "circle",
+                                        wrapperStyle: { paddingTop: '20px' }
+                                    }),
+                                    React.createElement(Bar, {
+                                        name: "Sucesso",
+                                        dataKey: "sucesso",
+                                        stackId: "a",
+                                        fill: COLORS.success,
+                                        radius: [0, 0, 0, 0],
+                                        barSize: 50
+                                    }),
+                                    React.createElement(Bar, {
+                                        name: "Erro",
+                                        dataKey: "erro",
+                                        stackId: "a",
+                                        fill: COLORS.error,
+                                        radius: [4, 4, 0, 0],
+                                        barSize: 50
+                                    })
+                                )
+                            )
+                        ),
+                        React.createElement('div', {
+                            className: "mt-4 flex justify-between text-sm text-slate-500 px-4"
+                        },
+                            React.createElement('span', {}, "Dados agrupados por data de envio")
+                        )
+                    ),
+
+                    // Gráfico de Pizza (Status da Base)
+                    React.createElement('div', {
+                        className: "bg-white p-6 rounded-xl shadow-sm border border-slate-100"
+                    },
+                        React.createElement('h3', {
+                            className: "text-lg font-bold text-slate-800 mb-6"
+                        }, "Status da Base Total"),
+                        React.createElement('div', { className: "h-64 relative" },
+                            React.createElement(ResponsiveContainer, { width: "100%", height: "100%" },
+                                React.createElement(PieChart, {},
+                                    React.createElement(Pie, {
+                                        data: pieData,
+                                        cx: "50%",
+                                        cy: "50%",
+                                        innerRadius: 60,
+                                        outerRadius: 80,
+                                        paddingAngle: 5,
+                                        dataKey: "value"
+                                    },
+                                        pieData.map((entry, index) =>
+                                            React.createElement(Cell, {
+                                                key: `cell-${index}`,
+                                                fill: entry.color
+                                            })
+                                        )
+                                    ),
+                                    React.createElement(Tooltip, {})
+                                )
+                            ),
+                            // Texto central do Donut
+                            React.createElement('div', {
+                                className: "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center"
+                            },
+                                React.createElement('span', {
+                                    className: "text-3xl font-bold text-slate-800"
+                                }, totalContatos.toLocaleString()),
+                                React.createElement('p', {
+                                    className: "text-xs text-slate-500 uppercase"
+                                }, "Contatos")
+                            )
+                        ),
+
+                        React.createElement('div', { className: "space-y-3 mt-4" },
+                            pieData.map((item, idx) =>
+                                React.createElement('div', {
+                                    key: idx,
+                                    className: "flex items-center justify-between text-sm"
+                                },
+                                    React.createElement('div', {
+                                        className: "flex items-center gap-2"
+                                    },
+                                        React.createElement('div', {
+                                            className: "w-3 h-3 rounded-full",
+                                            style: { backgroundColor: item.color }
+                                        }),
+                                        React.createElement('span', {
+                                            className: "text-slate-600"
+                                        }, item.name)
+                                    ),
+                                    React.createElement('span', {
+                                        className: "font-semibold text-slate-800"
+                                    }, item.value)
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Tabela de Disparos com Paginação
+                React.createElement('div', {
+                    className: "bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden"
+                },
+                    React.createElement('div', {
+                        className: "p-6 border-b border-slate-100 flex justify-between items-center"
+                    },
+                        React.createElement('div', {},
+                            React.createElement('h3', {
+                                className: "text-lg font-bold text-slate-800"
+                            }, "Detalhamento dos Disparos"),
+                            React.createElement('p', {
+                                className: "text-sm text-slate-500 mt-1"
+                            },
+                                `Mostrando ${((pagination.currentPage - 1) * pagination.pageSize) + 1}-${Math.min(pagination.currentPage * pagination.pageSize, pagination.totalCount)} de ${pagination.totalCount.toLocaleString()} registros`
+                            )
+                        )
+                    ),
+                    React.createElement('div', { className: "overflow-x-auto" },
+                        React.createElement('table', { className: "w-full text-sm text-left" },
+                            React.createElement('thead', {
+                                className: "bg-slate-50 text-slate-500 font-medium"
+                            },
+                                React.createElement('tr', {},
+                                    React.createElement('th', { className: "px-6 py-4" }, "Nome do Contato"),
+                                    React.createElement('th', { className: "px-6 py-4" }, "Telefone"),
+                                    React.createElement('th', { className: "px-6 py-4" }, "Data/Hora Envio"),
+                                    React.createElement('th', { className: "px-6 py-4" }, "Status")
+                                )
+                            ),
+                            React.createElement('tbody', {
+                                className: "divide-y divide-slate-100"
+                            },
+                                pageData.length > 0 ? pageData.map((row) =>
+                                    React.createElement('tr', {
+                                        key: row.id,
+                                        className: "hover:bg-slate-50 transition-colors"
+                                    },
+                                        React.createElement('td', {
+                                            className: "px-6 py-4 font-medium text-slate-700"
+                                        }, row.nome),
+                                        React.createElement('td', {
+                                            className: "px-6 py-4 text-slate-500"
+                                        }, row.tel),
+                                        React.createElement('td', {
+                                            className: "px-6 py-4 text-slate-500"
+                                        }, row.data),
+                                        React.createElement('td', {
+                                            className: "px-6 py-4"
+                                        },
+                                            React.createElement('span', {
+                                                className: `px-3 py-1 rounded-full text-xs font-semibold ${
+                                                    row.status === 'Enviado' ? 'bg-green-100 text-green-700' :
+                                                    row.status === 'Erro no Envio' ? 'bg-red-100 text-red-700' :
+                                                    'bg-slate-100 text-slate-600'
+                                                }`
+                                            }, row.status)
+                                        )
+                                    )
+                                ) : React.createElement('tr', {},
+                                    React.createElement('td', {
+                                        className: "px-6 py-8 text-center text-slate-500",
+                                        colSpan: "4"
+                                    }, loading ? "Carregando..." : "Nenhum registro encontrado")
+                                )
+                            )
+                        )
+                    ),
+
+                    // Controle de Paginação
+                    pagination.totalPages > 1 && React.createElement('div', {
+                        className: "p-4 border-t border-slate-100 bg-slate-50"
+                    },
+                        React.createElement('div', {
+                            className: "flex items-center justify-between"
+                        },
+                            React.createElement('div', {
+                                className: "text-sm text-slate-600"
+                            },
+                                `Página ${pagination.currentPage} de ${pagination.totalPages}`
+                            ),
+                            React.createElement('div', {
+                                className: "flex items-center gap-2"
+                            },
+                                // Botão Anterior
+                                React.createElement('button', {
+                                    onClick: () => changePage(pagination.currentPage - 1),
+                                    disabled: pagination.currentPage === 1 || loading,
+                                    className: `px-3 py-1 rounded text-sm font-medium transition-colors ${
+                                        pagination.currentPage === 1 || loading
+                                            ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
+                                    }`
+                                }, "Anterior"),
+
+                                // Informações da página
+                                React.createElement('span', {
+                                    className: "px-3 py-1 text-sm text-slate-600"
+                                },
+                                    `${((pagination.currentPage - 1) * pagination.pageSize) + 1}-${Math.min(pagination.currentPage * pagination.pageSize, pagination.totalCount)}`
+                                ),
+
+                                // Botão Próxima
+                                React.createElement('button', {
+                                    onClick: () => changePage(pagination.currentPage + 1),
+                                    disabled: pagination.currentPage === pagination.totalPages || loading,
+                                    className: `px-3 py-1 rounded text-sm font-medium transition-colors ${
+                                        pagination.currentPage === pagination.totalPages || loading
+                                            ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
+                                    }`
+                                }, "Próxima")
+                            )
+                        )
+                    )
+                ),
+
+                // Loading overlay
+                loading && React.createElement('div', {
+                    className: "fixed inset-0 bg-white bg-opacity-75 flex items-center justify-center z-50"
+                },
+                    React.createElement('div', { className: "text-center" },
+                        React.createElement(RefreshCw, {
+                            size: 48,
+                            className: "text-blue-600 animate-spin mx-auto mb-4"
+                        }),
+                        React.createElement('p', { className: "text-slate-600 font-medium" },
+                            "Carregando dados do Supabase..."
+                        )
+                    )
+                )
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+    </script>
+</body>
+</html>
